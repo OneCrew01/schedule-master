@@ -6,6 +6,8 @@ import { S, run, refresh, nowIso } from '../app.js';
 const AREA = { teal: 'var(--teal)', coral: 'var(--coral)', green: 'var(--green)', violet: 'var(--violet)' };
 const areaColor = id => AREA[(S.areas.find(a => a.id === id) || {}).color] || 'var(--sub)';
 
+let evGen = 0;
+
 export function render(s, root) {
   const mk = s.month;
   const today = nowIso();
@@ -41,7 +43,13 @@ export function render(s, root) {
       <div class="grid">
         ${grid.map(c => {
           const d = dots.get(c.iso);
-          return `<button class="day${c.inMonth ? '' : ' dim'}${c.iso === today ? ' today' : ''}${c.iso === s.selDay ? ' sel' : ''}"
+          if (!c.inMonth) {
+            return `<div class="day dim">
+              <span class="n">${c.day}</span>
+              <span class="dots">${d?.key ? '<i class="dk"></i>' : ''}${d?.cal ? '<i class="dc"></i>' : ''}</span>
+            </div>`;
+          }
+          return `<button class="day${c.iso === today ? ' today' : ''}${c.iso === s.selDay ? ' sel' : ''}"
             data-action="m-selday" data-iso="${escAttr(c.iso)}">
             <span class="n">${c.day}</span>
             <span class="dots">${d?.key ? '<i class="dk"></i>' : ''}${d?.cal ? '<i class="dc"></i>' : ''}</span>
@@ -77,12 +85,17 @@ export function bind(root) {
 }
 
 export async function loadMonthEvents() {
+  const gen = ++evGen;
   try {
     const from = S.month + '-01', to = mkAdd(S.month, 1) + '-01';
     const { events } = await run('events', { from, to });
+    if (gen !== evGen) return;          // stale response — a newer request owns S.events
     S.events = events;
     S.eventsUnavailable = false;
-  } catch { S.eventsUnavailable = true; }
+  } catch {
+    if (gen !== evGen) return;
+    S.eventsUnavailable = true;
+  }
 }
 
 async function rockToggle(id) {
