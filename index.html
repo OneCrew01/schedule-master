@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12151A">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Schedule Master</title>
+</head>
+<body>
+  <main id="view" aria-live="polite"></main>
+  <nav id="tabs">
+    <button data-nav="month" class="on"><span class="ic">▦</span>Month</button>
+    <button data-nav="week"><span class="ic">☰</span>Week</button>
+    <button data-nav="goals"><span class="ic">◎</span>Goals</button>
+  </nav>
+  <div id="overlay-host"></div>
+  <div id="toast-host"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
