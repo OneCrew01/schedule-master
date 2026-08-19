@@ -1,0 +1,9 @@
+{
+  "name": "Schedule Master",
+  "short_name": "SchedMaster",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#12151A",
+  "theme_color": "#12151A",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
