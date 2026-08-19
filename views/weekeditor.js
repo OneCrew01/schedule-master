@@ -65,7 +65,7 @@ function editCard(b) {
     <div class="row" style="margin-top:10px">
       ${Object.keys(AREA).map(c => {
         const id = (S.areas.find(a => a.color === c) || {}).id || '';
-        return `<button class="dl${b.area_id === id ? ' on' : ''}" data-ed="area" data-area="${escAttr(id)}"
+        return `<button class="dl sw${b.area_id === id ? ' on' : ''}" data-ed="area" data-area="${escAttr(id)}"
           style="background:${AREA[c]};border-color:${AREA[c]}"> </button>`;
       }).join('')}
     </div>
