@@ -1,5 +1,5 @@
-import { $, toast, overlay } from './ui.js';
-import { monthKey, mondayOf, mkAdd, addDays } from './lib/dates.js';
+import { $, esc, toast, overlay } from './ui.js';
+import { monthKey, mondayOf, addDays } from './lib/dates.js';
 import * as month from './views/month.js';
 import * as week from './views/week.js';
 import * as goals from './views/goals.js';
@@ -24,6 +24,7 @@ export function nav(v) {
   S.view = v;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.nav === v));
   if (v === 'week') loadWeekEvents().then(() => { if (S.view === 'week') refresh(); });
+  if (v === 'month') month.loadMonthEvents().then(() => { if (S.view === 'month') refresh(); });
   refresh();
 }
 
@@ -88,6 +89,14 @@ function askPin() {
   });
 }
 
+function routeOrRefresh() {
+  const m = location.hash.match(/^#\/(week|month)$/);
+  if (m) {
+    history.replaceState(null, '', location.pathname + location.search);
+    nav(m[1]);
+  } else refresh();
+}
+
 async function boot() {
   document.querySelector('#tabs').addEventListener('click', e => {
     const b = e.target.closest('[data-nav]');
@@ -99,7 +108,7 @@ async function boot() {
   if (S.demo) {
     const { installDemo } = await import('./demo.js');
     await installDemo(S, setRun);
-    refresh();
+    routeOrRefresh();
     return;
   }
 
@@ -111,7 +120,7 @@ async function boot() {
     try { data = await run('bootstrap'); }
     catch (err) {
       if (/PIN/i.test(err.message)) { await askPin(); continue; }
-      $('#view').innerHTML = `<div class="warnbar">${err.message}</div>`;
+      $('#view').innerHTML = `<div class="warnbar">${esc(err.message)}</div>`;
       return;
     }
   }
@@ -120,6 +129,6 @@ async function boot() {
     months: data.months, dates: data.dates, blocks: data.blocks, checks: data.checks,
   });
   await month.loadMonthEvents();
-  refresh();
+  routeOrRefresh();
 }
 boot().catch(e => toast(e.message, true));

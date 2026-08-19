@@ -6,7 +6,6 @@ const AREA = { teal: 'var(--teal)', coral: 'var(--coral)', green: 'var(--green)'
 
 export function render(s, root) {
   const curMonth = monthKey(nowIso());
-  const monthShort = curMonth.slice(5) === '08' ? 'Aug' : curMonth; // label below uses real short name:
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(curMonth.slice(5)) - 1];
   const active = s.goals.filter(g => g.status === 'active').length;
   const areas = [...s.areas].filter(a => a.active).sort((a, b) => a.seq - b.seq);

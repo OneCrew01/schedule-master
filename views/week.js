@@ -1,7 +1,7 @@
 import { esc, escAttr, toast } from '../ui.js';
 import { blocksOn } from '../lib/weekshape.js';
 import { checkSetOf, checkKey, weekCounts, blockStreak } from '../lib/adherence.js';
-import { addDays, mondayOf, fmtDay } from '../lib/dates.js';
+import { addDays, fmtDay } from '../lib/dates.js';
 import { S, run, refresh, nowIso, loadWeekEvents } from '../app.js';
 import { openEditor } from './weekeditor.js';
 

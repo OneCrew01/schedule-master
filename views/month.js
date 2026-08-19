@@ -1,4 +1,4 @@
-import { esc, escAttr, el, toast, overlay, $ } from '../ui.js';
+import { esc, escAttr, toast, overlay, $ } from '../ui.js';
 import { gridFor, dotsFor, dayItems, rockStats } from '../lib/months.js';
 import { monthLabel, mkAdd, monthKey, fmtDay } from '../lib/dates.js';
 import { S, run, refresh, nowIso } from '../app.js';
