@@ -1,0 +1,59 @@
+{
+  "today": "2026-08-18",
+  "config": { "default_alert_time": "08:00", "scheduler_stale": false },
+  "areas": [
+    { "id": "a-avi", "name": "Aviation", "color": "teal", "seq": 1, "active": true },
+    { "id": "a-prj", "name": "Projects", "color": "coral", "seq": 2, "active": true },
+    { "id": "a-biz", "name": "Business", "color": "violet", "seq": 3, "active": true },
+    { "id": "a-hlt", "name": "Health", "color": "green", "seq": 4, "active": true }
+  ],
+  "goals": [
+    { "id": "g-ia", "area_id": "a-avi", "title": "Inspection Authorization", "detail": "", "target_date": "2027-03-31", "status": "active", "created_at": "2026-05-01", "done_at": "" },
+    { "id": "g-ren", "area_id": "a-avi", "title": "IA renewal paperwork current", "detail": "", "target_date": "", "status": "active", "created_at": "2026-06-10", "done_at": "" },
+    { "id": "g-k20", "area_id": "a-prj", "title": "Rebuild the K20 Suburban", "detail": "", "target_date": "2027-12-31", "status": "active", "created_at": "2026-04-15", "done_at": "" },
+    { "id": "g-per", "area_id": "a-prj", "title": "Pergola built", "detail": "", "target_date": "", "status": "active", "created_at": "2026-07-01", "done_at": "" },
+    { "id": "g-fac", "area_id": "a-biz", "title": "Factory apps live", "detail": "", "target_date": "", "status": "done", "created_at": "2026-03-01", "done_at": "2026-08-10" },
+    { "id": "g-mp", "area_id": "a-biz", "title": "Merchant Prime revenue steady", "detail": "", "target_date": "", "status": "active", "created_at": "2026-08-01", "done_at": "" },
+    { "id": "g-gym", "area_id": "a-hlt", "title": "Consistent gym rhythm", "detail": "", "target_date": "", "status": "active", "created_at": "2026-06-01", "done_at": "" }
+  ],
+  "rocks": [
+    { "id": "r-1", "month": "2026-08", "goal_id": "g-fac", "title": "Chorus v1 build", "seq": 1, "done_at": "2026-08-10" },
+    { "id": "r-2", "month": "2026-08", "goal_id": "g-ia", "title": "IA exam booked", "seq": 2, "done_at": "" },
+    { "id": "r-3", "month": "2026-08", "goal_id": "g-per", "title": "Pergola posts set", "seq": 3, "done_at": "" },
+    { "id": "r-4", "month": "2026-06", "goal_id": "g-ia", "title": "Order IA study kit", "seq": 1, "done_at": "2026-06-20" },
+    { "id": "r-5", "month": "2026-07", "goal_id": "g-ia", "title": "Study plan drafted", "seq": 1, "done_at": "2026-07-28" },
+    { "id": "r-6", "month": "2026-07", "goal_id": "g-k20", "title": "K20 parts list", "seq": 2, "done_at": "2026-07-30" },
+    { "id": "r-7", "month": "2026-06", "goal_id": "g-k20", "title": "Clear the shop bay", "seq": 2, "done_at": "" }
+  ],
+  "months": [
+    { "month": "2026-08", "theme": "Ship the factory", "note": "" },
+    { "month": "2026-07", "theme": "Groundwork", "note": "" }
+  ],
+  "dates": [
+    { "id": "d-1", "date": "2026-08-21", "title": "Annual inspection due N53Q", "notes": "", "push": true },
+    { "id": "d-2", "date": "2026-08-29", "title": "Renew IA paperwork", "notes": "", "push": true }
+  ],
+  "blocks": [
+    { "id": "b-gym", "title": "Gym", "days": "MO,WE,FR", "start_time": "06:00", "end_time": "07:00", "area_id": "a-hlt", "tracked": true, "push": true, "active": true, "seq": 1 },
+    { "id": "b-shop", "title": "Shop time", "days": "TU,TH,SA", "start_time": "19:00", "end_time": "20:30", "area_id": "a-prj", "tracked": true, "push": false, "active": true, "seq": 2 },
+    { "id": "b-study", "title": "Study — IA prep", "days": "MO,TU,WE,TH,FR", "start_time": "20:30", "end_time": "21:15", "area_id": "a-avi", "tracked": true, "push": true, "active": true, "seq": 3 },
+    { "id": "b-din", "title": "Family dinner", "days": "MO,TU,WE,TH,FR,SA,SU", "start_time": "18:00", "end_time": "19:00", "area_id": "a-biz", "tracked": false, "push": false, "active": true, "seq": 4 }
+  ],
+  "checks": [
+    { "id": "c-01", "block_id": "b-gym", "date": "2026-08-03", "checked_at": "2026-08-03T07:05" },
+    { "id": "c-02", "block_id": "b-gym", "date": "2026-08-05", "checked_at": "2026-08-05T07:02" },
+    { "id": "c-03", "block_id": "b-gym", "date": "2026-08-07", "checked_at": "2026-08-07T07:10" },
+    { "id": "c-04", "block_id": "b-gym", "date": "2026-08-10", "checked_at": "2026-08-10T07:00" },
+    { "id": "c-05", "block_id": "b-gym", "date": "2026-08-12", "checked_at": "2026-08-12T07:04" },
+    { "id": "c-06", "block_id": "b-gym", "date": "2026-08-14", "checked_at": "2026-08-14T07:01" },
+    { "id": "c-07", "block_id": "b-gym", "date": "2026-08-17", "checked_at": "2026-08-17T07:03" },
+    { "id": "c-08", "block_id": "b-study", "date": "2026-08-17", "checked_at": "2026-08-17T21:20" },
+    { "id": "c-09", "block_id": "b-shop", "date": "2026-08-15", "checked_at": "2026-08-15T20:35" },
+    { "id": "c-10", "block_id": "b-study", "date": "2026-08-12", "checked_at": "2026-08-12T21:18" }
+  ],
+  "events": [
+    { "id": "e-1", "title": "Dentist", "start": "2026-08-22T14:00", "end": "2026-08-22T15:00", "all_day": false, "calendar": "James" },
+    { "id": "e-2", "title": "Family BBQ", "start": "2026-08-30T16:00", "end": "2026-08-30T19:00", "all_day": false, "calendar": "Family" },
+    { "id": "e-3", "title": "Shop insurance renewal call", "start": "2026-08-18T14:00", "end": "2026-08-18T14:30", "all_day": false, "calendar": "James" }
+  ]
+}

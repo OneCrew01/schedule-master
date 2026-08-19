@@ -1,0 +1,96 @@
+// Fixture mode: same method names and result shapes as SMWebApp.gs.
+// Mutations hit the in-memory store so optimistic UI paths are exercised.
+let store;
+const uid = p => p + '-' + Math.random().toString(36).slice(2, 8);
+
+export async function installDemo(S, setRun) {
+  store = await (await fetch('fixtures.json')).json();
+  Object.assign(S, {
+    today: store.today,
+    config: store.config,
+    areas: store.areas, goals: store.goals, rocks: store.rocks,
+    months: store.months, dates: store.dates, blocks: store.blocks,
+    checks: store.checks, events: store.events,
+  });
+  S.month = store.today.slice(0, 7);
+  S.selDay = store.today;
+  S.weekMonday = '2026-08-17';
+  setRun(async (method, params = {}) => {
+    switch (method) {
+      case 'ping': return { pong: true };
+      case 'events': return { events: store.events.filter(e => e.start >= params.from && e.start.slice(0, 10) <= params.to) };
+      case 'month_set': {
+        let m = store.months.find(x => x.month === params.month);
+        if (!m) { m = { month: params.month, theme: '', note: '' }; store.months.push(m); }
+        if ('theme' in params) m.theme = params.theme;
+        if ('note' in params) m.note = params.note;
+        return m;
+      }
+      case 'rock_add': {
+        const r = { id: uid('r'), month: params.month, goal_id: params.goal_id || '',
+          title: params.title, seq: store.rocks.filter(x => x.month === params.month).length + 1, done_at: '' };
+        store.rocks.push(r); return r;
+      }
+      case 'rock_set_done': {
+        const r = store.rocks.find(x => x.id === params.id);
+        r.done_at = params.done ? store.today : '';
+        return r;
+      }
+      case 'rock_remove': {
+        store.rocks = store.rocks.filter(x => x.id !== params.id);
+        return { removed: true };
+      }
+      case 'date_add': {
+        const kd = { id: uid('d'), date: params.date, title: params.title, notes: params.notes || '', push: !!params.push };
+        store.dates.push(kd); return kd;
+      }
+      case 'date_remove': {
+        store.dates = store.dates.filter(x => x.id !== params.id);
+        return { removed: true };
+      }
+      case 'goal_add': {
+        const g = { id: uid('g'), area_id: params.area_id, title: params.title, detail: params.detail || '',
+          target_date: params.target_date || '', status: 'active', created_at: store.today, done_at: '' };
+        store.goals.push(g); return g;
+      }
+      case 'goal_set_status': {
+        const g = store.goals.find(x => x.id === params.id);
+        g.status = params.status;
+        g.done_at = params.status === 'done' ? store.today : '';
+        return g;
+      }
+      case 'goal_pull': {
+        const g = store.goals.find(x => x.id === params.id);
+        const r = { id: uid('r'), month: params.month, goal_id: g.id, title: g.title,
+          seq: store.rocks.filter(x => x.month === params.month).length + 1, done_at: '' };
+        store.rocks.push(r); return r;
+      }
+      case 'block_add': {
+        const b = { id: uid('b'), title: params.title, days: params.days, start_time: params.start_time,
+          end_time: params.end_time || '', area_id: params.area_id || '', tracked: !!params.tracked,
+          push: !!params.push, active: true, seq: store.blocks.length + 1 };
+        store.blocks.push(b); return b;
+      }
+      case 'block_edit': {
+        const b = store.blocks.find(x => x.id === params.id);
+        for (const k of ['title', 'days', 'start_time', 'end_time', 'area_id', 'tracked', 'push', 'active'])
+          if (k in params) b[k] = params[k];
+        return b;
+      }
+      case 'block_remove': {
+        store.blocks = store.blocks.filter(x => x.id !== params.id);
+        return { removed: true };
+      }
+      case 'check_set': {
+        if (params.checked) {
+          const c = { id: uid('c'), block_id: params.block_id, date: params.date, checked_at: params.date + 'T12:00' };
+          store.checks.push(c);
+        } else {
+          store.checks = store.checks.filter(x => !(x.block_id === params.block_id && x.date === params.date));
+        }
+        return { checked: !!params.checked };
+      }
+      default: throw new Error('demo: unknown method ' + method);
+    }
+  });
+}
