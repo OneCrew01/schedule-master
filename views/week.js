@@ -2,7 +2,7 @@ import { esc, escAttr, toast } from '../ui.js';
 import { blocksOn } from '../lib/weekshape.js';
 import { checkSetOf, checkKey, weekCounts, blockStreak } from '../lib/adherence.js';
 import { addDays, mondayOf, fmtDay } from '../lib/dates.js';
-import { S, run, refresh, nowIso } from '../app.js';
+import { S, run, refresh, nowIso, loadWeekEvents } from '../app.js';
 import { openEditor } from './weekeditor.js';
 
 const AREA = { teal: 'var(--teal)', coral: 'var(--coral)', green: 'var(--green)', violet: 'var(--violet)' };
@@ -62,7 +62,9 @@ export function bind(root) {
     const a = b.dataset.action;
     if (a === 'w-prev' || a === 'w-next') {
       S.weekMonday = addDays(S.weekMonday, a === 'w-next' ? 7 : -7);
-      return refresh();
+      refresh();
+      loadWeekEvents().then(() => { if (S.view === 'week') refresh(); });
+      return;
     }
     if (a === 'w-editor') return openEditor();
     if (a === 'w-check') {

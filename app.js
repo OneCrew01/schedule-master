@@ -23,7 +23,7 @@ export function refresh() { VIEWS[S.view].render(S, $('#view')); }
 export function nav(v) {
   S.view = v;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.nav === v));
-  if (v === 'week' && !S.demo) loadWeekEvents();
+  if (v === 'week') loadWeekEvents().then(() => { if (S.view === 'week') refresh(); });
   refresh();
 }
 
@@ -48,11 +48,19 @@ export let run = async (method, params = {}) => {
 };
 export const setRun = fn => { run = fn; };
 
-async function loadWeekEvents() {
+let wkGen = 0;
+export async function loadWeekEvents() {
+  if (S.demo) return;
+  const gen = ++wkGen;
   try {
     const { events } = await run('events', { from: S.weekMonday, to: addDays(S.weekMonday, 6) });
-    S.events = events; S.eventsUnavailable = false;
-  } catch { S.eventsUnavailable = true; }
+    if (gen !== wkGen) return;
+    S.events = events;
+    S.eventsUnavailable = false;
+  } catch {
+    if (gen !== wkGen) return;
+    S.eventsUnavailable = true;
+  }
 }
 
 function captureExecUrl() {
@@ -70,6 +78,8 @@ function askPin() {
       <p class="mutebar">Enter the PIN.</p>
       <input type="text" id="pin-in" inputmode="numeric" autocomplete="off">
       <div class="item"><button class="pull" id="pin-go">Open</button></div>`);
+    const host = document.querySelector('#overlay-host');
+    host.onclick = null; // modal: the PIN gate cannot be backdrop-dismissed
     $('#pin-go').onclick = () => {
       pin = $('#pin-in').value.trim();
       localStorage.setItem(LS_PIN, pin);
