@@ -37,7 +37,8 @@ export async function installDemo(S, setRun) {
         return r;
       }
       case 'rock_remove': {
-        store.rocks = store.rocks.filter(x => x.id !== params.id);
+        const i = store.rocks.findIndex(x => x.id === params.id);
+        if (i > -1) store.rocks.splice(i, 1);
         return { removed: true };
       }
       case 'date_add': {
@@ -45,7 +46,8 @@ export async function installDemo(S, setRun) {
         store.dates.push(kd); return kd;
       }
       case 'date_remove': {
-        store.dates = store.dates.filter(x => x.id !== params.id);
+        const i = store.dates.findIndex(x => x.id === params.id);
+        if (i > -1) store.dates.splice(i, 1);
         return { removed: true };
       }
       case 'goal_add': {
@@ -78,7 +80,8 @@ export async function installDemo(S, setRun) {
         return b;
       }
       case 'block_remove': {
-        store.blocks = store.blocks.filter(x => x.id !== params.id);
+        const i = store.blocks.findIndex(x => x.id === params.id);
+        if (i > -1) store.blocks.splice(i, 1);
         return { removed: true };
       }
       case 'check_set': {
@@ -86,7 +89,10 @@ export async function installDemo(S, setRun) {
           const c = { id: uid('c'), block_id: params.block_id, date: params.date, checked_at: params.date + 'T12:00' };
           store.checks.push(c);
         } else {
-          store.checks = store.checks.filter(x => !(x.block_id === params.block_id && x.date === params.date));
+          for (let i = store.checks.length - 1; i >= 0; i--) {
+            const c = store.checks[i];
+            if (c.block_id === params.block_id && c.date === params.date) store.checks.splice(i, 1);
+          }
         }
         return { checked: !!params.checked };
       }
