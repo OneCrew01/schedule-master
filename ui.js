@@ -14,7 +14,12 @@ export function toast(msg, isErr = false) {
 export function overlay(html) {
   const host = $('#overlay-host');
   host.innerHTML = `<div class="sheet">${html}</div>`;
-  const close = () => { host.innerHTML = ''; };
+  const close = () => {
+    host.innerHTML = '';
+    document.removeEventListener('keydown', onKey);
+  };
+  const onKey = e => { if (e.key === 'Escape') close(); };
   host.onclick = e => { if (e.target === host) close(); };
+  document.addEventListener('keydown', onKey);
   return close;
 }
